@@ -114,6 +114,9 @@ def _list(lines: list[str], image_src: ImageSrc) -> str:
     first = LIST_ITEM.match(lines[0])
     assert first is not None
     tag = "ol" if first[1][0].isdigit() else "ul"
+    start = ""
+    if tag == "ol" and (number := int(first[1][:-1])) != 1:
+        start = f' start="{number}"'
     items: list[tuple[int, list[str]]] = []
     for line in lines:
         match = LIST_ITEM.match(line)
@@ -124,7 +127,7 @@ def _list(lines: list[str], image_src: ImageSrc) -> str:
             width = items[-1][0]
             items[-1][1].append(line[width:] if line[:width].strip() == "" else line)
     body = "".join(_list_item(item, image_src) for _, item in items)
-    return f"<{tag}>{body}</{tag}>"
+    return f"<{tag}{start}>{body}</{tag}>"
 
 
 def _list_item(lines: list[str], image_src: ImageSrc) -> str:

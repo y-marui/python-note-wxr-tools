@@ -39,6 +39,12 @@ def test_split_blocks_separates_on_blank_lines_and_keeps_fences_whole() -> None:
         ),
         ("- a\n  - b\n- c", "<ul><li>a<ul><li>b</li></ul></li><li>c</li></ul>"),
         ("1. x\n2. y", "<ol><li>x</li><li>y</li></ol>"),
+        ("3. x\n4. y", '<ol start="3"><li>x</li><li>y</li></ol>'),
+        ("0. x", '<ol start="0"><li>x</li></ol>'),
+        (
+            "3. x\n   5. y",
+            '<ol start="3"><li>x<ol start="5"><li>y</li></ol></li></ol>',
+        ),
         ("> a\n>\n> b", "<blockquote><p>a</p><p>b</p></blockquote>"),
         ("---", "<hr>"),
         ("```\na < b\n```", "<pre>a &lt; b</pre>"),

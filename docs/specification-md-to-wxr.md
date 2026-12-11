@@ -131,6 +131,9 @@ holds only an image with an empty caption, plus inline `strong`/`b`,
 `em`/`i`, `code`, `a` and `br`. A list item holds inline text, or exactly one
 `p` (as note writes it) with optional nested lists; an item with several
 paragraphs, other block elements or no text keeps the whole list as raw HTML.
+An `ol` with a `start` attribute is written with its first number (`3.`) and
+`note-md-to-wxr` restores `start="3"` from the first item's number; a `start`
+that is not 0-999999999 keeps the list as raw HTML.
 Any other block, or an empty one, is kept as
 raw HTML (blank lines inside it are removed) and reported as a warning.
 Attributes such as `name` are not kept in Markdown; the sidecar keeps them.

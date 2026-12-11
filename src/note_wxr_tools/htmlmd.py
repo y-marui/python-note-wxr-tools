@@ -252,7 +252,7 @@ def _plain(node: Node) -> list[str]:
 def _list(node: Node, resolve_image: ImageResolver) -> list[str]:
     lines: list[str] = []
     ordered = node.tag == "ol"
-    number = 0
+    number = _ol_start(node) - 1 if ordered else 0
     for child in node.children:
         if isinstance(child, str):
             if child.strip():
@@ -273,6 +273,16 @@ def _list(node: Node, resolve_image: ImageResolver) -> list[str]:
             assert isinstance(sub, Node)
             lines.extend(indent + line for line in _list(sub, resolve_image))
     return lines
+
+
+def _ol_start(node: Node) -> int:
+    """Return the first number of ``<ol>``; Markdown can only say 0-999999999."""
+    start = node.attrs.get("start")
+    if start is None:
+        return 1
+    if not re.fullmatch(r"[0-9]{1,9}", start):
+        raise Unsupported("ol start")
+    return int(start)
 
 
 def _item_inline(item: Node) -> list[Node | str]:
