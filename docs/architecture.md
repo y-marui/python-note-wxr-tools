@@ -1,3 +1,8 @@
+---
+description: Module-by-module overview of note-wxr-tools (wxr, htmlmd, to_md, manifest, frontmatter, validate, into, against, mdhtml, wxrwriter, to_wxr) and the rule that output is planned in memory before anything is written. Read it before changing module boundaries.
+read_when: implementing a feature, or checking which module does what
+---
+
 # Architecture
 
 `note-wxr-to-md` (#2), `note-wxr-validate` (#4) and `note-md-to-wxr` (#3) share these modules:
