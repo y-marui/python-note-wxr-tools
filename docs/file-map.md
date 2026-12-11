@@ -1,3 +1,8 @@
+---
+description: File-level dependency map of note-wxr-tools: the recording format and, for each module under src/note_wxr_tools, what it imports and who uses it. Read it to find what depends on a file, and update it when it is missing or stale.
+read_when: locating which files import or call a module, or after exploring or changing the code
+---
+
 # File Map
 
 ファイルレベルの依存関係を記録するドキュメント。初回コード探索後に追記していく。
