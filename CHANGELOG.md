@@ -15,6 +15,10 @@
 - `note-wxr-validate <dir>`: check required properties, image references, sidecar hashes and that `manifest.json` matches the files on disk.
 - Round-trip tests on synthetic fixtures, and a local-only `make test-realdata` that round-trips a real export named by `NOTE_WXR_REALDATA_ZIP`.
 
+### Fixed
+
+- `<ol start>` is no longer dropped: `note-wxr-to-md` writes the first number into the Markdown list, `note-md-to-wxr` restores `start`, and an unrepresentable `start` keeps the list as raw HTML (#64).
+
 ### Changed
 
 - Sidecars are no longer written by default. `note-md-to-wxr` builds every WXR item from the front matter, the Markdown body and `.note-channel.json` (constant item fields, dates and `link` derived from the properties, `dc:creator` from the channel title, `post_id` assigned in order, items ordered by `platform_created_at`). `--with-sidecar` on `note-wxr-to-md` keeps the old output, and an existing sidecar is still read. The byte-exact round trip now needs sidecars.

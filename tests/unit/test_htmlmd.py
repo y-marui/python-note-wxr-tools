@@ -56,6 +56,29 @@ def test_convert_body_lists_with_paragraph_items() -> None:
     assert not any(b.raw for b in blocks)
 
 
+def test_convert_body_ordered_list_keeps_start_number() -> None:
+    body = (
+        '<ol name="o1" start="3"><li>three</li><li>four'
+        '<ol start="5"><li>five</li></ol></li></ol>'
+        '<ol start="1"><li>one</li></ol><ol start="10"><li>ten</li></ol>'
+    )
+    blocks = convert_body(body, lambda src: src)
+    assert [b.markdown for b in blocks] == [
+        "3. three\n4. four\n   5. five",
+        "1. one",
+        "10. ten",
+    ]
+    assert not any(b.raw for b in blocks)
+
+
+@pytest.mark.parametrize("start", ["x", "-2", "", "1234567890"])
+def test_convert_body_keeps_unrepresentable_ol_start_raw(start: str) -> None:
+    body = f'<ol start="{start}"><li>a</li></ol>'
+    blocks = convert_body(body, lambda src: src)
+    assert [b.raw for b in blocks] == [True]
+    assert blocks[0].html == body
+
+
 @pytest.mark.parametrize(
     "body",
     [
