@@ -20,7 +20,6 @@ AI はタスク開始時に以下の順で参照する:
 必要に応じて以下を参照する（順不同）:
 
 - `docs/architecture.md`（モジュール・コンポーネント構造）
-- `docs/file-map.md`（ファイルレベルの依存関係 ※情報が足りない・古い場合は適宜探索し、追記・更新する）
 - `docs/specification.md`（機能仕様・データフロー。`--against`/`--into` は `docs/specification-import.md`、`note-md-to-wxr` の出力・sidecar・Markdown 本文は `docs/specification-md-to-wxr.md`）
 - `docs/ui-design.md`（UI 設計・コンポーネント仕様）
 - `docs/development-rules.md`（作業前の確認事項・設計とコーディングの規則・Git 運用・タスク別の手順・レビュー観点・make コマンド・pre-commit。コード変更・テスト作成・レビューの前に読む）
